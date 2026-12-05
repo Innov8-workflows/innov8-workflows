@@ -5,3 +5,11 @@
 .ftr .i8-social{margin-top:0}
 .footer-right .i8-social{margin:0 0 12px;justify-content:flex-end}
 @media (max-width:640px){.ftr .i8-social,.footer-right .i8-social{justify-content:center}footer>.footer-links{flex-wrap:wrap;justify-content:center;gap:12px 20px}}
+.i8-company{font-size:11px;line-height:1.6;color:#8b8b93;letter-spacing:.02em}
+.i8-company a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.i8-company a:hover,.i8-company a:focus-visible{color:#FE5A03}
+footer:has(> .i8-row){flex-wrap:wrap;row-gap:14px}
+.i8-company.i8-row{flex-basis:100%;text-align:right}
+.ftr .i8-company{flex-basis:100%}
+.i8-company.i8-wide{max-width:1100px;margin:12px auto 0}
+@media (max-width:640px){.i8-company.i8-row,.ftr .i8-company,.i8-company.i8-wide{text-align:center}}

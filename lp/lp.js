@@ -267,7 +267,7 @@
   var filesEl = quiz.querySelector('[data-files]');
   var bookEl = quiz.querySelector('[data-book]');
   var doneEl = quiz.querySelector('[data-done]');
-  var MIN_PHOTOS = 3;
+  var MIN_PHOTOS = 6;
   var MAX_PHOTOS = 12;
   var lpRef = '';
   var refP = null;
@@ -364,7 +364,7 @@
       pw.querySelector('.qpick').classList.toggle('got', n >= MIN_PHOTOS);
       pw.querySelector('[data-photos-label]').textContent = !n ? 'Choose your photos'
         : n + (n === 1 ? ' photo' : ' photos') + ' added'
-          + (n < MIN_PHOTOS ? ', add ' + (MIN_PHOTOS - n) + ' more' : n < MAX_PHOTOS ? '. Tap to add more' : '');
+          + (n < MIN_PHOTOS ? ', add ' + (MIN_PHOTOS - n) + ' more' : n < MAX_PHOTOS ? '. Tap to add more, up to 12' : ', that’s the most');
     }
     if (filesTried && !checkFiles().length) {
       var st = filesEl.querySelector('[data-files-status]');
@@ -491,7 +491,7 @@
     filesTried = true;
     var bad = checkFiles();
     if (bad.length) {
-      setStatus(bad.length === 2 ? 'Add your logo and at least 3 photos of your work.' : bad[0] === 'logo' ? 'Add your logo, or tick the box if you don’t have one yet.' : 'Add at least 3 photos of your work.', 'bad');
+      setStatus(bad.length === 2 ? 'Add your logo and at least 6 photos of your work.' : bad[0] === 'logo' ? 'Add your logo, or tick the box if you don’t have one yet.' : 'Add at least 6 photos of your work.', 'bad');
       var w = need(bad[0]);
       if (w && w.scrollIntoView) w.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;

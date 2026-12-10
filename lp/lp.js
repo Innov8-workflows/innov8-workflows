@@ -540,7 +540,7 @@
     if (lpRef) p.set('utm_term', lpRef);
     var f = document.createElement('iframe');
     f.src = CAL + '?' + p.toString();
-    f.title = 'Book your demo call with Jamie';
+    f.title = 'Book your video call with Jamie';
     f.setAttribute('loading', 'eager');
     box.innerHTML = '';
     box.appendChild(f);

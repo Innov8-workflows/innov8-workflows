@@ -261,6 +261,29 @@
     F[k].addEventListener('input', function () { render(); if (tried) check(); });
   });
 
+  var CAL = root.getAttribute('data-cal') || '';
+  var BOOK_API = CRM.replace(/site-enquiry$/, 'lp-booking');
+  var FILES_API = CRM.replace(/site-enquiry$/, 'lp-files');
+  var filesEl = quiz.querySelector('[data-files]');
+  var bookEl = quiz.querySelector('[data-book]');
+  var doneEl = quiz.querySelector('[data-done]');
+  var MIN_PHOTOS = 3;
+  var MAX_PHOTOS = 12;
+  var lpRef = '';
+  var refP = null;
+  var booked = false;
+
+  function ck(n) {
+    var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)');
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  function goTo(el) {
+    Array.prototype.forEach.call(quiz.querySelectorAll('.qafter'), function (a) { a.hidden = a !== el; });
+    var top = quiz.getBoundingClientRect().top + window.pageYOffset - 90;
+    if (window.pageYOffset > top) window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
   Array.prototype.forEach.call(quiz.querySelectorAll('[data-quiz-send]'), function (btn) {
     btn.addEventListener('click', function (e) {
       tried = true;
@@ -272,144 +295,120 @@
       }
       if (hp && hp.value) { e.preventDefault(); return; }
       render();
-      if (logged) return;
-      logged = true;
-      var parts = KEYS.map(function (k2) { return answers[k2] ? LABELS[k2] + ': ' + answers[k2] : ''; }).filter(Boolean);
       var viaWa = btn.getAttribute('data-quiz-send') === 'wa';
-      var how = viaWa
-        ? 'WhatsApp (chose it over the calendar, which opened behind it)'
-        : 'the booking calendar (WhatsApp and text are under it)';
-
-      var eventId = 'lead.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10);
-      var ck = function (n) {
-        var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)');
-        return m ? decodeURIComponent(m[1]) : '';
-      };
-      var refP = window.sendCrm({
-        eventId: eventId,
-        fbc: ck('_fbc'),
-        fbp: ck('_fbp'),
-        name: val('name'),
-        phone: val('phone'),
-        business: val('business'),
-        town: val('town'),
-        trade: answers.trade || '',
-        noWebsite: /^(No website yet|Only a Facebook page)$/.test(answers.website || ''),
-        lines: parts.concat(['Sent from the quiz to ' + how])
-      });
-      window.sendLead({
-        type: 'Quote funnel',
-        name: val('name'),
-        phone: val('phone'),
-        business: val('business'),
-        town: val('town'),
-        service: answers[KEYS[0]] || '',
-        details: parts.join(' | '),
-        source: 'ad landing page'
-      });
-      window.track('Lead', { content_name: 'Free demo funnel', method: btn.getAttribute('data-quiz-send'), trade: answers[KEYS[0]] || '', timing: answers[KEYS[KEYS.length - 1]] || '' }, eventId);
-
-      if (CAL && bookEl) startBooking(refP, ck);
-      else if (!viaWa) window.open(waHref(), '_blank', 'noopener');
+      if (!logged) {
+        logged = true;
+        var parts = KEYS.map(function (k2) { return answers[k2] ? LABELS[k2] + ': ' + answers[k2] : ''; }).filter(Boolean);
+        var how = viaWa
+          ? 'WhatsApp (chose it over sending a logo and photos and booking a call)'
+          : 'the logo and photos step (the booking calendar opens once they are sent)';
+        var eventId = 'lead.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10);
+        refP = window.sendCrm({
+          eventId: eventId,
+          fbc: ck('_fbc'),
+          fbp: ck('_fbp'),
+          name: val('name'),
+          phone: val('phone'),
+          business: val('business'),
+          town: val('town'),
+          trade: answers.trade || '',
+          noWebsite: /^(No website yet|Only a Facebook page)$/.test(answers.website || ''),
+          lines: parts.concat(['Sent from the quiz to ' + how])
+        });
+        refP.then(function (r) { if (r) lpRef = r; });
+        window.sendLead({
+          type: 'Quote funnel',
+          name: val('name'),
+          phone: val('phone'),
+          business: val('business'),
+          town: val('town'),
+          service: answers[KEYS[0]] || '',
+          details: parts.join(' | '),
+          source: 'ad landing page'
+        });
+        window.track('Lead', { content_name: 'Free demo funnel', method: btn.getAttribute('data-quiz-send'), trade: answers[KEYS[0]] || '', timing: answers[KEYS[KEYS.length - 1]] || '' }, eventId);
+      }
+      if (viaWa) return;
+      if (filesEl && CAL && bookEl) startFiles();
+      else window.open(waHref(), '_blank', 'noopener');
     }, false);
   });
 
-  var CAL = root.getAttribute('data-cal') || '';
-  var BOOK_API = CRM.replace(/site-enquiry$/, 'lp-booking');
-  var FILES_API = CRM.replace(/site-enquiry$/, 'lp-files');
-  var bookEl = quiz.querySelector('[data-book]');
-  var filesEl = quiz.querySelector('[data-files]');
-  var lpRef = '';
-  var booked = false;
-
-  function ukPhone(p) {
-    var d = p.replace(/[^\d+]/g, '');
-    if (/^07\d{9}$/.test(d)) return '+44' + d.slice(1);
-    if (/^447\d{9}$/.test(d)) return '+' + d;
-    return /^\+\d{10,15}$/.test(d) ? d : '';
-  }
-
-  function startBooking(refP, ck) {
-    if (!CAL || !bookEl) return;
+  function startFiles() {
     quiz.classList.add('booking');
     Array.prototype.forEach.call(steps, function (s) { s.classList.remove('on'); });
-    bookEl.hidden = false;
-    var box = bookEl.querySelector('[data-cal]');
-    var made = false;
-    function embed(ref) {
-      if (made) return;
-      made = true;
-      lpRef = ref || '';
-      var page = new URLSearchParams(location.search);
-      var p = new URLSearchParams();
-      p.set('embed_domain', location.host);
-      p.set('embed_type', 'Inline');
-      p.set('hide_event_type_details', '1');
-      p.set('hide_landing_page_details', '1');
+    goTo(filesEl);
+  }
 
-      p.set('hide_gdpr_banner', '1');
-      p.set('background_color', '1c1c1c');
-      p.set('text_color', 'f2f2f2');
-      p.set('primary_color', 'ea580c');
-      if (val('name')) p.set('name', val('name'));
-      var ph = ukPhone(val('phone'));
-      if (ph) p.set('location', ph);
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (page.get(k)) p.set(k, page.get(k).slice(0, 120)); });
-      if (lpRef) p.set('utm_term', lpRef);
-      var f = document.createElement('iframe');
-      f.src = CAL + '?' + p.toString();
-      f.title = 'Book your demo call with Jamie';
-      f.setAttribute('loading', 'eager');
-      box.innerHTML = '';
-      box.appendChild(f);
+  var logoIn = document.getElementById('f-logo');
+  var photosIn = document.getElementById('f-photos');
+  var noLogo = document.getElementById('f-nologo');
+  var logoFile = null;
+  var photoFiles = [];
+  var sentKeys = {};
+  var siteSent = '';
+  var filesTried = false;
+
+  function fkey(kind, f) { return kind + '|' + f.name + '|' + f.size + '|' + f.lastModified; }
+  function need(k) { return filesEl ? filesEl.querySelector('[data-need="' + k + '"]') : null; }
+
+  function paintPicks() {
+    var lw = need('logo');
+    if (lw) {
+      lw.querySelector('.qpick').classList.toggle('got', !!logoFile);
+      lw.querySelector('[data-logo-label]').textContent = logoFile ? 'Logo added. Tap to change it' : 'Choose your logo';
     }
+    var pw = need('photos');
+    if (pw) {
+      var n = photoFiles.length;
+      pw.querySelector('.qpick').classList.toggle('got', n >= MIN_PHOTOS);
+      pw.querySelector('[data-photos-label]').textContent = !n ? 'Choose your photos'
+        : n + (n === 1 ? ' photo' : ' photos') + ' added'
+          + (n < MIN_PHOTOS ? ', add ' + (MIN_PHOTOS - n) + ' more' : n < MAX_PHOTOS ? '. Tap to add more' : '');
+    }
+    if (filesTried && !checkFiles().length) {
+      var st = filesEl.querySelector('[data-files-status]');
+      if (st && /bad/.test(st.className) && !(sendBtn && sendBtn.disabled)) setStatus('', '');
+    }
+  }
 
-    var t = setTimeout(function () { embed(''); }, 4000);
-    refP.then(function (r) { clearTimeout(t); embed(r); });
+  function checkFiles() {
+    var okLogo = !!logoFile || !!(noLogo && noLogo.checked);
+    var okPhotos = photoFiles.length >= MIN_PHOTOS;
+    var lw = need('logo'), pw = need('photos');
+    if (lw) lw.classList.toggle('bad', !okLogo);
+    if (pw) pw.classList.toggle('bad', !okPhotos);
+    var bad = [];
+    if (!okLogo) bad.push('logo');
+    if (!okPhotos) bad.push('photos');
+    return bad;
+  }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
-      var frame = box.querySelector('iframe');
-      if (e.data.event === 'calendly.page_height' && frame && e.data.payload) {
-        var h = parseInt(e.data.payload.height, 10);
-        if (h > 300 && h < 2000) frame.style.height = h + 'px';
-      }
-      if (e.data.event === 'calendly.event_scheduled' && !booked) {
-        booked = true;
-        var inv = (e.data.payload && e.data.payload.invitee && e.data.payload.invitee.uri) || '';
-        var uuid = inv.split('/').pop();
-        if (uuid) window.track('Schedule', { content_name: 'Demo call booked' }, 'schedule.' + uuid);
-        showFiles();
-        if (!inv || !window.fetch) return;
-        fetch(BOOK_API, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          body: JSON.stringify({ ref: lpRef, invitee_uri: inv, page: location.href, fbc: ck('_fbc'), fbp: ck('_fbp'),
-            meta_test: TEST }) })
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            var b = filesEl && filesEl.querySelector('[data-booked]');
-            if (b && j && j.when) b.textContent = 'You’re booked in for ' + j.when;
-          })
-          .catch(function () {});
-      }
+  if (logoIn) logoIn.addEventListener('change', function () {
+    if (logoIn.files && logoIn.files[0]) {
+      logoFile = logoIn.files[0];
+      if (noLogo) noLogo.checked = false;
+    }
+    logoIn.value = '';
+    paintPicks();
+  });
+  if (noLogo) noLogo.addEventListener('change', function () {
+    if (noLogo.checked) logoFile = null;
+    paintPicks();
+  });
+  if (photosIn) photosIn.addEventListener('change', function () {
+    Array.prototype.forEach.call(photosIn.files || [], function (f) {
+      if (photoFiles.length >= MAX_PHOTOS) return;
+      var k = fkey('photo', f);
+      if (photoFiles.some(function (p) { return fkey('photo', p) === k; })) return;
+      photoFiles.push(f);
     });
-  }
-
-  function showFiles() {
-    if (!filesEl) return;
-    bookEl.hidden = true;
-    filesEl.hidden = false;
-    if (!lpRef) {
-
-      var form = filesEl.querySelector('[data-files-form]');
-      if (form) form.hidden = true;
-      setStatus('Send your logo and photos to Jamie on WhatsApp and they will go straight into your demo.', '');
-    }
-    var top = quiz.getBoundingClientRect().top + window.pageYOffset - 90;
-    if (window.pageYOffset > top) window.scrollTo({ top: top, behavior: 'smooth' });
-  }
+    photosIn.value = '';
+    paintPicks();
+  });
 
   function setStatus(msg, cls) {
-    var s = filesEl.querySelector('[data-files-status]');
+    var s = filesEl && filesEl.querySelector('[data-files-status]');
     if (!s) return;
     s.textContent = msg;
     s.className = 'qstatus' + (cls ? ' ' + cls : '');
@@ -447,42 +446,131 @@
       .catch(function () { return { ok: false, error: 'connection dropped' }; });
   }
 
-  var sendBtn = filesEl && filesEl.querySelector('[data-files-send]');
-  if (sendBtn) sendBtn.addEventListener('click', function () {
-    if (!lpRef || sendBtn.disabled) return;
-    var site = (document.getElementById('f-site') || {}).value || '';
-    var logo = (document.getElementById('f-logo') || {}).files || [];
-    var photos = Array.prototype.slice.call((document.getElementById('f-photos') || {}).files || [], 0, 12);
+
+  function upload() {
+    var site = ((document.getElementById('f-site') || {}).value || '').trim();
     var jobs = [];
-    if (logo[0]) jobs.push({ file: logo[0], kind: 'logo' });
-    photos.forEach(function (f) { jobs.push({ file: f, kind: 'photo' }); });
-    if (!site.trim() && !jobs.length) { setStatus('Add a link, your logo or some photos first.', 'bad'); return; }
-    sendBtn.disabled = true;
-    var sent = 0, failed = 0;
-    var chain = site.trim()
-      ? post(JSON.stringify({ ref: lpRef, website: site.trim() }))
-      : Promise.resolve({ ok: true });
-    jobs.forEach(function (j, i) {
+    if (logoFile) jobs.push({ file: logoFile, kind: 'logo' });
+    photoFiles.forEach(function (f) { jobs.push({ file: f, kind: 'photo' }); });
+    jobs = jobs.filter(function (j) { return !sentKeys[fkey(j.kind, j.file)]; });
+    var done = 0;
+    var chain = site && site !== siteSent
+      ? post(JSON.stringify({ ref: lpRef, website: site })).then(function (r) { if (r && r.ok) siteSent = site; })
+      : Promise.resolve();
+    jobs.forEach(function (j) {
       chain = chain.then(function () {
-        setStatus('Sending ' + (i + 1) + ' of ' + jobs.length + '...', '');
+        done++;
+        setStatus('Sending ' + done + ' of ' + jobs.length + '...', '');
         return shrink(j.file, j.kind === 'logo').then(function (f) {
-          if (!f) { failed++; return; }
+          if (!f) return;
           var fd = new FormData();
           fd.append('ref', lpRef);
           fd.append('kind', j.kind);
           fd.append('file', f, f.name);
-          return post(fd).then(function (r) { if (r && r.ok) sent++; else failed++; });
+          return post(fd).then(function (r) { if (r && r.ok) sentKeys[fkey(j.kind, j.file)] = 1; });
         });
       });
     });
-    chain.then(function () {
-      sendBtn.disabled = false;
-      if (failed && !sent && jobs.length) { setStatus('Those didn’t send. Please send them to Jamie on WhatsApp instead.', 'bad'); return; }
-      var form = filesEl.querySelector('[data-files-form]');
-      if (form) form.hidden = true;
-      setStatus('Thanks, Jamie has them' + (failed ? ' (' + failed + ' didn’t send, WhatsApp them over if you like)' : '') + '. Speak soon.', 'ok');
-      window.track('demo_files_sent', { files: sent });
+    return chain.then(function () {
+      var photosOk = photoFiles.filter(function (f) { return sentKeys[fkey('photo', f)]; }).length;
+      var logoOk = !logoFile || !!sentKeys[fkey('logo', logoFile)];
+      if (photosOk < MIN_PHOTOS || !logoOk) {
+        var lost = photoFiles.length - photosOk + (logoOk ? 0 : 1);
+        setStatus((lost === 1 ? '1 file' : lost + ' files') + ' didn’t send. Tap the button again to retry, add different photos, or send them to Jamie on WhatsApp.', 'bad');
+        return false;
+      }
+      window.track('demo_files_sent', { files: photosOk + (logoFile ? 1 : 0) });
+      setStatus('', '');
+      return true;
     });
+  }
+
+  var sendBtn = filesEl && filesEl.querySelector('[data-files-send]');
+  if (sendBtn) sendBtn.addEventListener('click', function () {
+    if (sendBtn.disabled) return;
+    filesTried = true;
+    var bad = checkFiles();
+    if (bad.length) {
+      setStatus(bad.length === 2 ? 'Add your logo and at least 3 photos of your work.' : bad[0] === 'logo' ? 'Add your logo, or tick the box if you don’t have one yet.' : 'Add at least 3 photos of your work.', 'bad');
+      var w = need(bad[0]);
+      if (w && w.scrollIntoView) w.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+    sendBtn.disabled = true;
+    setStatus('Getting ready...', '');
+    var wait = new Promise(function (r) { setTimeout(function () { r(''); }, 15000); });
+    Promise.race([refP || Promise.resolve(''), wait]).then(function (ref) {
+      if (ref) lpRef = ref;
+      if (!lpRef) {
+        setStatus('Sorry, uploads aren’t working right now. Please send your logo and photos to Jamie on WhatsApp instead, using the link below.', 'bad');
+        return false;
+      }
+      return upload();
+    }).then(function (ok) {
+      sendBtn.disabled = false;
+      if (ok) startBooking();
+    });
+  });
+
+  function ukPhone(p) {
+    var d = p.replace(/[^\d+]/g, '');
+    if (/^07\d{9}$/.test(d)) return '+44' + d.slice(1);
+    if (/^447\d{9}$/.test(d)) return '+' + d;
+    return /^\+\d{10,15}$/.test(d) ? d : '';
+  }
+
+  function startBooking() {
+    goTo(bookEl);
+    var box = bookEl.querySelector('[data-cal]');
+    if (box.querySelector('iframe')) return;
+    var page = new URLSearchParams(location.search);
+    var p = new URLSearchParams();
+    p.set('embed_domain', location.host);
+    p.set('embed_type', 'Inline');
+    p.set('hide_event_type_details', '1');
+    p.set('hide_landing_page_details', '1');
+    p.set('hide_gdpr_banner', '1');
+    p.set('background_color', '1c1c1c');
+    p.set('text_color', 'f2f2f2');
+    p.set('primary_color', 'ea580c');
+    if (val('name')) p.set('name', val('name'));
+    var ph = ukPhone(val('phone'));
+    if (ph) p.set('location', ph);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (page.get(k)) p.set(k, page.get(k).slice(0, 120)); });
+    if (lpRef) p.set('utm_term', lpRef);
+    var f = document.createElement('iframe');
+    f.src = CAL + '?' + p.toString();
+    f.title = 'Book your demo call with Jamie';
+    f.setAttribute('loading', 'eager');
+    box.innerHTML = '';
+    box.appendChild(f);
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string' || !bookEl) return;
+    var frame = bookEl.querySelector('[data-cal] iframe');
+    if (!frame) return;
+    if (e.data.event === 'calendly.page_height' && e.data.payload) {
+      var h = parseInt(e.data.payload.height, 10);
+      if (h > 300 && h < 2000) frame.style.height = h + 'px';
+    }
+    if (e.data.event === 'calendly.event_scheduled' && !booked) {
+      booked = true;
+      var inv = (e.data.payload && e.data.payload.invitee && e.data.payload.invitee.uri) || '';
+      var uuid = inv.split('/').pop();
+      if (uuid) window.track('Schedule', { content_name: 'Demo call booked' }, 'schedule.' + uuid);
+      if (doneEl) goTo(doneEl);
+      if (!inv || !window.fetch) return;
+      fetch(BOOK_API, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({ ref: lpRef, invitee_uri: inv, page: location.href, fbc: ck('_fbc'), fbp: ck('_fbp'),
+          meta_test: TEST }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var b = doneEl && doneEl.querySelector('[data-booked]');
+          if (b && j && j.when) b.textContent = 'You’re booked in for ' + j.when;
+        })
+        .catch(function () {});
+    }
   });
 
   show(1);

@@ -2,7 +2,7 @@
   'use strict';
   var HEROES = {
     driveways: { src: 'img/hero-yorkshire.webp', alt: 'The Yorkshire Resin Driveways website on a laptop', name: 'Yorkshire Resin Driveways', place: 'Yorkshire' },
-    electrical: { src: 'img/hero-sparham.webp', alt: 'The S. Sparham Electrical website on a laptop', name: 'S. Sparham Electrical', place: 'Ripley and Derby' }
+    electrical: { src: 'img/hero-gmw.webp', alt: 'The GMW Electrician website on a laptop', name: 'GMW Electrician', place: 'Norwich and Norfolk' }
   };
   var trade = '';
   try {

@@ -153,7 +153,7 @@ section { position: relative; z-index: 1; }
 .mission-inner p { font-size: 1rem; color: var(--muted2); max-width: 560px; margin: 0 auto; line-height: 1.7; }
 
 .cta-band { position: relative; z-index: 1; overflow: hidden; border-top: 1px solid var(--border); min-height: 380px; }
-.cta-band::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('hero-slide-3.webp') center/cover no-repeat; z-index: 0; }
+.cta-band::before { content: ''; position: absolute; inset: 0; background: #0c0c0d; z-index: 0; }
 .cta-band::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(15,15,15,0.55) 0%, rgba(15,15,15,0.05) 14%, transparent 35%, rgba(15,15,15,0.55) 78%, rgba(15,15,15,0.92) 100%); z-index: 0; }
 .cta-band-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 120px 48px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
 .cta-band h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #fff; text-shadow: 0 4px 28px rgba(0,0,0,0.9), 0 2px 8px rgba(0,0,0,0.75); }
@@ -263,9 +263,10 @@ footer { border-top: 1px solid var(--border); padding: 48px; display: flex; alig
 <style>
 </style>
 <link rel="stylesheet" href="/social.css">
+<link rel="stylesheet" href="real.css"/>
 </head>
 <body>
-<canvas id="canvas-bg"></canvas>
+
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -346,7 +347,7 @@ footer { border-top: 1px solid var(--border); padding: 48px; display: flex; alig
 </div>
 
 <div class="cta-band">
-  <div class="cta-band-inner reveal">
+  <div class="wall" aria-hidden="true"><div class="wall-in"><div class="wall-r "><img src="work/c-asap-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-holt-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-genesis-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-stormwise-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-smartcall-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-asap-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-holt-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-genesis-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-stormwise-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-smartcall-d.webp" alt="" decoding="async" width="800" height="500"/></div><div class="wall-r rev"><img src="work/c-gmw-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-fox-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-coburn-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-lp-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-drn-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-gmw-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-fox-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-coburn-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-lp-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-drn-d.webp" alt="" decoding="async" width="800" height="500"/></div><div class="wall-r "><img src="work/c-ngi-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-vanguard-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-proguard-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-probuild-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-fairmont-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-ngi-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-vanguard-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-proguard-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-probuild-d.webp" alt="" decoding="async" width="800" height="500"/><img src="work/c-fairmont-d.webp" alt="" decoding="async" width="800" height="500"/></div></div></div><div class="wall-shade"></div><div class="cta-band-inner reveal">
     <div>
       <h2>Want to work<br/><span>together?</span></h2>
       <p>Start with a free consultation. No obligation, just an honest chat about what you need and how we can help.</p>
@@ -382,36 +383,7 @@ footer { border-top: 1px solid var(--border); padding: 48px; display: flex; alig
 </footer>
 
 <script>
-  const canvas = document.getElementById('canvas-bg');
-  const ctx = canvas.getContext('2d');
-  let W, H, lines = [];
-  const SP = 38;
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-    lines = [];
-    for (let i = 0; i < 8; i++) lines.push(newLine());
-  }
-  function newLine() {
-    return { col: Math.floor(Math.random()*Math.ceil(W/SP)), row: Math.floor(Math.random()*Math.ceil(H/SP)), len: Math.floor(Math.random()*5)+3, dir: Math.random()>0.5?'h':'v', progress: Math.random(), speed: 0.003+Math.random()*0.004, color: Math.random()>0.5?'#ea580c':'#3b82f6' };
-  }
-  function draw() {
-    ctx.clearRect(0,0,W,H);
-    const cols=Math.ceil(W/SP)+1, rows=Math.ceil(H/SP)+1;
-    ctx.fillStyle='#2a2a2a';
-    for (let r=0;r<rows;r++) for (let c=0;c<cols;c++) { ctx.beginPath(); ctx.arc(c*SP,r*SP,1,0,Math.PI*2); ctx.fill(); }
-    for (let l of lines) {
-      l.progress+=l.speed;
-      if (l.progress>1) { Object.assign(l,newLine()); l.progress=0; }
-      const sx=l.col*SP,sy=l.row*SP,ex=l.dir==='h'?sx+l.len*SP:sx,ey=l.dir==='v'?sy+l.len*SP:sy;
-      const gx=sx+(ex-sx)*l.progress,gy=sy+(ey-sy)*l.progress;
-      ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(gx,gy); ctx.strokeStyle=l.color; ctx.lineWidth=1.5; ctx.globalAlpha=0.5; ctx.stroke();
-      ctx.beginPath(); ctx.arc(gx,gy,3,0,Math.PI*2); ctx.fillStyle=l.color; ctx.globalAlpha=0.9; ctx.fill(); ctx.globalAlpha=1;
-    }
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize', resize);
-  resize(); draw();
+  
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('visible'),60); obs.unobserve(e.target); } });
   }, { threshold: 0.1 });

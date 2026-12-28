@@ -125,7 +125,7 @@ section { position: relative; z-index: 1; }
 .fit-note strong { color: var(--text); }
 
 .final-cta { position: relative; overflow: hidden; border-top: 1px solid var(--border); min-height: 640px; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 380px 24px 100px; }
-.final-cta-bg { position: absolute; inset: 0; z-index: 0; background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('final-CTA-hero-v2.webp') center top/cover no-repeat; }
+.final-cta-bg { position: absolute; inset: 0; z-index: 0; background: #0c0c0d; }
 .final-cta-edge { position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
   linear-gradient(to bottom, rgba(15,15,15,0.55) 0%, rgba(15,15,15,0.05) 14%, transparent 35%, rgba(15,15,15,0.55) 78%, rgba(15,15,15,0.92) 100%);
 }
@@ -174,9 +174,10 @@ footer { border-top: 1px solid var(--border); padding: 48px; display: flex; alig
 @media (max-width: 1045px) { .nav-links { display: none; } .nav-hamburger { display: block; } }
 </style>
 <link rel="stylesheet" href="/social.css">
+<style>@media(min-width:769px){.final-cta{padding-top:520px!important}}</style><link rel="stylesheet" href="real.css"/>
 </head>
 <body>
-<canvas id="canvas-bg"></canvas>
+
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -327,36 +328,7 @@ footer { border-top: 1px solid var(--border); padding: 48px; display: flex; alig
 </footer>
 
 <script>
-  const canvas = document.getElementById('canvas-bg');
-  const ctx = canvas.getContext('2d');
-  let W, H, lines = [];
-  const SP = 38;
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-    lines = [];
-    for (let i = 0; i < 8; i++) lines.push(newLine());
-  }
-  function newLine() {
-    return { col: Math.floor(Math.random()*Math.ceil(W/SP)), row: Math.floor(Math.random()*Math.ceil(H/SP)), len: Math.floor(Math.random()*5)+3, dir: Math.random()>0.5?'h':'v', progress: Math.random(), speed: 0.003+Math.random()*0.004, color: Math.random()>0.5?'#ea580c':'#3b82f6' };
-  }
-  function draw() {
-    ctx.clearRect(0,0,W,H);
-    const cols=Math.ceil(W/SP)+1, rows=Math.ceil(H/SP)+1;
-    ctx.fillStyle='#2a2a2a';
-    for (let r=0;r<rows;r++) for (let c=0;c<cols;c++) { ctx.beginPath(); ctx.arc(c*SP,r*SP,1,0,Math.PI*2); ctx.fill(); }
-    for (let l of lines) {
-      l.progress+=l.speed;
-      if (l.progress>1) { Object.assign(l,newLine()); l.progress=0; }
-      const sx=l.col*SP,sy=l.row*SP,ex=l.dir==='h'?sx+l.len*SP:sx,ey=l.dir==='v'?sy+l.len*SP:sy;
-      const gx=sx+(ex-sx)*l.progress,gy=sy+(ey-sy)*l.progress;
-      ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(gx,gy); ctx.strokeStyle=l.color; ctx.lineWidth=1.5; ctx.globalAlpha=0.5; ctx.stroke();
-      ctx.beginPath(); ctx.arc(gx,gy,3,0,Math.PI*2); ctx.fillStyle=l.color; ctx.globalAlpha=0.9; ctx.fill(); ctx.globalAlpha=1;
-    }
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize', resize);
-  resize(); draw();
+  
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('visible'),60); obs.unobserve(e.target); } });
   }, { threshold: 0.1 });

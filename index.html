@@ -405,7 +405,7 @@ section { position: relative; z-index: 1; }
 .cf-error-msg { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 12px 16px; font-size: 0.85rem; color: #ef4444; }
 
 .final-cta { position: relative; overflow: hidden; border-top: 1px solid var(--border); min-height: 640px; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 380px 24px 100px; }
-.final-cta-bg { position: absolute; inset: 0; z-index: 0; background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('final-CTA-hero-v2.webp') center top/cover no-repeat; }
+.final-cta-bg { position: absolute; inset: 0; z-index: 0; background: #0c0c0d; }
 .final-cta-edge { position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
   linear-gradient(to bottom, rgba(15,15,15,0.55) 0%, rgba(15,15,15,0.05) 14%, transparent 35%, rgba(15,15,15,0.55) 78%, rgba(15,15,15,0.92) 100%);
 }
@@ -573,9 +573,37 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
 <style>
 </style>
 <link rel="stylesheet" href="/social.css">
-</head>
+<style>
+.hero{background:#0c0c0d;min-height:min(980px,100vh);justify-content:center;overflow:hidden;padding-top:120px;padding-bottom:90px}
+.wall{position:absolute;inset:0;overflow:hidden;z-index:0}.wall-in{position:absolute;left:50%;top:50%;width:2600px;transform:translate(-50%,-50%) rotate(-9deg);display:grid;gap:22px}
+.wall-r{display:flex;gap:22px;width:max-content;animation:drift 90s linear infinite}.wall-r.rev{animation-direction:reverse}.wall-r img{width:470px;height:auto;border-radius:10px;display:block;flex:none}
+@keyframes drift{to{transform:translateX(calc(-50% - 11px))}}
+.wall-shade{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 62% 60% at 50% 50%,rgba(12,12,13,.93) 0,rgba(12,12,13,.8) 52%,rgba(12,12,13,.18) 100%),linear-gradient(rgba(12,12,13,.45),transparent 20%,transparent 70%,#0f0f0f)}
+.hero-overlay{display:none}.hero .btn-ghost{background:rgba(12,12,13,.8)}.hero-content-main{position:relative;z-index:3}.hero-logo{width:132px;height:132px;filter:none}.hero h1{text-shadow:none;font-size:clamp(2.8rem,6.6vw,5.6rem);line-height:.98}.hero-sub{text-shadow:none;margin-bottom:34px}
+.section-label{font-family:var(--font-display);font-size:1rem;letter-spacing:0;text-transform:none;font-weight:600;color:var(--accent2)}.section-label::before{display:none}
+.wi-real{position:relative;margin-top:44px;border-radius:14px;overflow:hidden;background:#1d43c4;aspect-ratio:16/8}.wi-real img{height:auto}.wi-real .d{position:absolute;left:7%;top:12%;width:68%;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.45)}.wi-real .m{position:absolute;right:7%;top:19%;width:19.5%;border-radius:22px;border:6px solid #0b0b0c;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.work-image.real{background:var(--c)}.work-image.real img{object-fit:initial;height:auto}.work-image.real .d{position:absolute;left:7%;top:15%;width:76%;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.4)}.work-image.real .m{position:absolute;right:6%;top:26%;width:23%;border-radius:12px;border:4px solid #0b0b0c;box-shadow:0 12px 30px rgba(0,0,0,.5)}.work-card:hover .work-image.real img{transform:none}.work-status.live{top:8px;right:8px;background:rgba(0,0,0,.72);border-color:transparent;color:#fff;font-family:var(--font-display);text-transform:none;letter-spacing:0;font-size:.78rem}
+.final-cta{padding-top:430px;min-height:780px}.final-cta-bg{background:url('about-mitech-wide.webp') center 22%/cover no-repeat}.final-cta-edge{background:linear-gradient(rgba(10,10,10,.12) 0,rgba(10,10,10,.18) 34%,rgba(10,10,10,.88) 66%,#0c0c0d)}
+@media(max-width:768px){.hero{min-height:0;padding:108px 0 56px}.hero-content{padding-bottom:0}.hero-logo{width:96px;height:96px}.hero h1{font-size:clamp(2.2rem,10vw,2.9rem)}.hero-sub{font-size:1.02rem;margin-bottom:26px}.hero-actions{display:flex;margin-top:0}.hero-actions a:nth-child(n+3){display:none}.wall-in{width:1700px}.wall-r img{width:300px}.wall-shade{background:linear-gradient(rgba(12,12,13,.7),rgba(12,12,13,.86) 30%,rgba(12,12,13,.86) 75%,#0f0f0f)}.final-cta{padding-top:250px;min-height:0}.final-cta-bg{background-size:auto 330px;background-position:56% 0;background-color:#0c0c0d}.final-cta-edge{background:linear-gradient(rgba(10,10,10,.05) 0,rgba(10,10,10,.1) 170px,#0c0c0d 325px)}.wi-real{aspect-ratio:16/10}.wi-real .d{left:5%;width:76%}.wi-real .m{right:5%;width:24%;border-width:4px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.wall-r{animation:none}}
+</style><style id="hero-tweaks">
+.hero-actions a:nth-child(n+3){display:none}
+.ww{margin-top:32px;display:flex;align-items:center;gap:28px}.ww-l{flex:none;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.ww-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ww-t{display:flex;width:max-content;animation:ww 80s linear infinite}.ww-v:hover .ww-t{animation-play-state:paused}
+.ww-g{display:flex;flex:none;list-style:none;margin:0;padding:0}.ww-g li{white-space:nowrap;padding-right:44px;font-weight:700;font-size:.95rem;color:var(--muted2);letter-spacing:-.01em;opacity:.75}
+@keyframes ww{to{transform:translateX(-50%)}}
+@media(max-width:768px){.ww{flex-direction:column;gap:14px;margin-top:24px}.ww-v{width:100%;flex:none}.ww-g li{padding-right:32px}.ww-t{animation-duration:60s}}
+@media(max-width:768px){
+.wall-r .not-m{display:none}
+.hero{padding-bottom:230px}
+.wall-in{width:1900px;gap:16px}.wall-r{gap:16px}.wall-r img{width:350px}
+@keyframes drift{to{transform:translateX(calc(-50% - 8px))}}
+.wall-shade{background:linear-gradient(rgba(12,12,13,.62) 0,rgba(12,12,13,.78) 120px,rgba(12,12,13,.86) 215px,rgba(12,12,13,.86) calc(100% - 250px),rgba(12,12,13,.15) calc(100% - 190px),rgba(12,12,13,.15) calc(100% - 50px),#0f0f0f 100%)}
+}
+</style></head>
 <body>
-<canvas id="canvas-bg"></canvas>
+
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -613,16 +641,9 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
 </div>
 
 <section class="hero" id="home">
-  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="hero-video-poster.jpg" aria-hidden="true">
-    <source src="hero-video.mp4" type="video/mp4"/>
-  </video>
-  <div class="hero-laptop-fade"></div>
-  <div class="hero-overlay"></div>
+  <div class="wall" aria-hidden="true"><div class="wall-in"><div class="wall-r "><img src="work/w-fox.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-gmw.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-stormwise.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-genesis.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-smartcall.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-holt.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-fox.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-gmw.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-stormwise.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-genesis.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-smartcall.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-holt.webp" alt="" decoding="async" width="720" height="450"/></div><div class="wall-r rev"><img src="work/w-proguard.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-blockedgutters.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-lp.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-drn.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-sandon.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-proguard.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-blockedgutters.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-lp.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-drn.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-sandon.webp" alt="" decoding="async" width="720" height="450"/></div><div class="wall-r "><img src="work/w-ngi.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-weathersafe.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-vanguard.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-asap.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-fairmont.webp" alt="" decoding="async" width="720" height="450"/><img class="not-m" src="work/w-jgs.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-ngi.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-weathersafe.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-vanguard.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-asap.webp" alt="" decoding="async" width="720" height="450"/><img src="work/w-fairmont.webp" alt="" decoding="async" width="720" height="450"/><img class="not-m" src="work/w-jgs.webp" alt="" decoding="async" width="720" height="450"/></div></div></div><div class="wall-shade"></div>
 
-  <div class="hero-badge hero-badge-top">
-    <div class="badge-dot"></div>
-    Web Design · Local SEO · Lead Generation · Conversion
-  </div>
+      
 
   <div class="hero-content hero-content-main">
     <img class="hero-logo" src="innov8-logo-v2-clear.webp" alt="" width="190" height="190"/>
@@ -639,32 +660,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
     </div>
   </div>
 
-  <div class="workflow-preview hero-content">
-    <div class="workflow-canvas">
-      <div class="wf-row">
-        <div class="wf-node active">
-          <div class="node-icon" style="background:rgba(234,88,12,0.15);color:#f97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-          <div><div class="node-label">traffic</div><div class="node-name">Google Search</div></div>
-        </div>
-        <div class="wf-edge"><div class="edge-line"><div class="edge-dot"></div></div><div class="edge-arrow"></div></div>
-        <div class="wf-node">
-          <div class="node-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg></div>
-          <div><div class="node-label">engage</div><div class="node-name">Visit Website</div></div>
-        </div>
-        <div class="wf-edge"><div class="edge-line"><div class="edge-dot" style="animation-delay:0.8s"></div></div><div class="edge-arrow"></div></div>
-        <div class="wf-node">
-          <div class="node-icon" style="background:rgba(168,85,247,0.15);color:#a855f7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div>
-          <div><div class="node-label">capture</div><div class="node-name">Submit Form</div></div>
-        </div>
-        <div class="wf-edge"><div class="edge-line"><div class="edge-dot" style="animation-delay:1.6s"></div></div><div class="edge-arrow"></div></div>
-        <div class="wf-node">
-          <div class="node-icon" style="background:rgba(34,197,94,0.15);color:#22c55e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M16 12.5l2 2 4-4"/></svg></div>
-          <div><div class="node-label">convert</div><div class="node-name">New Customer</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
 <section class="partners-bar" aria-label="Local businesses we have built websites for">
   <div class="partners-bar-label">Trusted by local businesses across the UK</div>
@@ -676,7 +672,6 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
         <div class="partner-tile"><img src="partners/roofcare.webp" alt="Roof Care of London" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile"><img src="partners/stormguard.webp" alt="Storm Guard Roofing and Building" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile"><img src="partners/asap.webp" alt="ASAP Roofing" loading="lazy" width="190" height="116"/></div>
-        <div class="partner-tile"><img src="partners/williams.webp" alt="Williams Electrical" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile"><img src="partners/ksmithurst.webp" alt="K. Smithurst Building Contractors" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile"><img src="partners/jgs.webp" alt="JGS Construction" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile"><img src="partners/yorkshire.webp" alt="Yorkshire Resin Driveways" loading="lazy" width="190" height="116"/></div>
@@ -687,7 +682,6 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
         <div class="partner-tile partner-dup" aria-hidden="true"><img src="partners/roofcare.webp" alt="" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile partner-dup" aria-hidden="true"><img src="partners/stormguard.webp" alt="" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile partner-dup" aria-hidden="true"><img src="partners/asap.webp" alt="" loading="lazy" width="190" height="116"/></div>
-        <div class="partner-tile partner-dup" aria-hidden="true"><img src="partners/williams.webp" alt="" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile partner-dup" aria-hidden="true"><img src="partners/ksmithurst.webp" alt="" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile partner-dup" aria-hidden="true"><img src="partners/jgs.webp" alt="" loading="lazy" width="190" height="116"/></div>
         <div class="partner-tile partner-dup" aria-hidden="true"><img src="partners/yorkshire.webp" alt="" loading="lazy" width="190" height="116"/></div>
@@ -752,14 +746,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
         </div>
       </div>
     </div>
-    <div class="trust-logos reveal" aria-label="Works with">
-      <span>Works with</span>
-      <div class="tl-item">AI Coding Tools</div>
-      <div class="tl-item">AI SEO / GEO Optimisation</div>
-      <div class="tl-item">AI Image Generation</div>
-      <div class="tl-item">Automation Tools</div>
-      <div class="tl-item">AI Video Generation</div>
-    </div>
+    <div class="ww"><span class="ww-l">Works with</span><div class="ww-v"><div class="ww-t"><ul class="ww-g"><li>AI Coding Tools</li><li>AI SEO / GEO Optimisation</li><li>AI Image Generation</li><li>Automation Tools</li><li>AI Video Generation</li></ul><ul class="ww-g" aria-hidden="true"><li>AI Coding Tools</li><li>AI SEO / GEO Optimisation</li><li>AI Image Generation</li><li>Automation Tools</li><li>AI Video Generation</li></ul><ul class="ww-g" aria-hidden="true"><li>AI Coding Tools</li><li>AI SEO / GEO Optimisation</li><li>AI Image Generation</li><li>Automation Tools</li><li>AI Video Generation</li></ul><ul class="ww-g" aria-hidden="true"><li>AI Coding Tools</li><li>AI SEO / GEO Optimisation</li><li>AI Image Generation</li><li>Automation Tools</li><li>AI Video Generation</li></ul></div></div></div>
   </div>
 </section>
 
@@ -865,9 +852,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
     <h2 class="section-title reveal">Built to convert.<br/>Built to grow.</h2>
     <p class="section-desc reveal">Every site we build is mobile-first, SEO-ready, and engineered for conversion, with optional automation and AI bolt-ons when you're ready to scale.</p>
 
-    <div class="wi-image reveal">
-      <img src="whats-included.webp" alt="A modern Innov8 Workflows website shown on a laptop in a home office at sunset" loading="lazy"/>
-    </div>
+    <div class="wi-real reveal"><img class="d" src="work/asap-d.webp" alt="ASAP Roofing website on a computer" width="1200" height="750" loading="lazy"/><img class="m" src="work/asap-m.webp" alt="ASAP Roofing website on a phone" width="520" height="1067" loading="lazy"/></div>
 
     <div class="wi-groups reveal">
       <div class="wi-group">
@@ -907,8 +892,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
 
     <div class="work-grid reveal">
       <a class="work-card" href="https://genesisconstructiondevelopments.com/" target="_blank" rel="noopener">
-        <div class="work-image">
-          <img src="genesis-laptop.webp" alt="Genesis Construction and Development website on a laptop and phone" loading="lazy"/>
+        <div class="work-image real" style="--c:#0c8ea3"><img class="d" src="work/genesis-d.webp" alt="Genesis Construction and Development website on a computer and phone" loading="lazy"/><img class="m" src="work/genesis-m.webp" alt="" loading="lazy"/>
           <span class="work-status live">Live</span>
         </div>
         <div class="work-body">
@@ -919,8 +903,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
       </a>
 
       <a class="work-card" href="https://blockedgutters.co.uk/" target="_blank" rel="noopener">
-        <div class="work-image">
-          <img src="blocked-gutters-laptop.webp" alt="Blocked Gutters website on a laptop and phone" loading="lazy"/>
+        <div class="work-image real" style="--c:#d9620f"><img class="d" src="work/blockedgutters-d.webp" alt="Blocked Gutters website on a computer and phone" loading="lazy"/><img class="m" src="work/blockedgutters-m.webp" alt="" loading="lazy"/>
           <span class="work-status live">Live</span>
         </div>
         <div class="work-body">
@@ -931,8 +914,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
       </a>
 
       <a class="work-card" href="https://gmwelectrician.com/" target="_blank" rel="noopener">
-        <div class="work-image">
-          <img src="gmw-electrical-laptop.webp" alt="GMW Electrician website on a laptop and phone" loading="lazy"/>
+        <div class="work-image real" style="--c:#6a9d08"><img class="d" src="work/gmw-d.webp" alt="GMW Electrician website on a computer and phone" loading="lazy"/><img class="m" src="work/gmw-m.webp" alt="" loading="lazy"/>
           <span class="work-status live">Live</span>
         </div>
         <div class="work-body">
@@ -943,8 +925,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
       </a>
 
       <a class="work-card" href="https://drnplasteringco.co.uk/" target="_blank" rel="noopener">
-        <div class="work-image">
-          <img src="drn-plastering-laptop.webp" alt="DRN Plastering Co website on a laptop and phone" loading="lazy"/>
+        <div class="work-image real" style="--c:#a78a55"><img class="d" src="work/drn-d.webp" alt="DRN Plastering Co website on a computer and phone" loading="lazy"/><img class="m" src="work/drn-m.webp" alt="" loading="lazy"/>
           <span class="work-status live">Live</span>
         </div>
         <div class="work-body">
@@ -955,8 +936,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
       </a>
 
       <a class="work-card" href="https://nextgenerationinsulation.co.uk/" target="_blank" rel="noopener">
-        <div class="work-image">
-          <img src="ngi-laptop.webp" alt="Next Generation Insulation website on a laptop and phone" loading="lazy"/>
+        <div class="work-image real" style="--c:#b91015"><img class="d" src="work/ngi-d.webp" alt="Next Generation Insulation website on a computer and phone" loading="lazy"/><img class="m" src="work/ngi-m.webp" alt="" loading="lazy"/>
           <span class="work-status live">Live</span>
         </div>
         <div class="work-body">
@@ -967,8 +947,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
       </a>
 
       <a class="work-card" href="https://holtroofingltd.co.uk/" target="_blank" rel="noopener">
-        <div class="work-image">
-          <img src="holt-laptop.webp" alt="Holt Roofing Ltd website on a laptop and phone" loading="lazy"/>
+        <div class="work-image real" style="--c:#3b4146"><img class="d" src="work/holt-d.webp" alt="Holt Roofing Ltd website on a computer and phone" loading="lazy"/><img class="m" src="work/holt-m.webp" alt="" loading="lazy"/>
           <span class="work-status live">Live</span>
         </div>
         <div class="work-body">
@@ -1272,7 +1251,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
     <p>Book a free consultation. We'll listen, scope it, and quote it, before a single line of code is written.</p>
     <div class="cta-actions">
       <a href="consultancy.html#contact" class="btn-primary">Book Free Consultation</a>
-      <a href="https://wa.me/447718155997?text=Hi%20Jamie%20%E2%80%94%20I%27d%20like%20to%20chat%20about%20a%20website" target="_blank" rel="noopener" class="btn-ghost">Message on WhatsApp</a>
+      <a href="https://wa.me/447718155997?text=Hi%20Jamie%2C%20I%27d%20like%20to%20chat%20about%20a%20website" target="_blank" rel="noopener" class="btn-ghost">Message on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1352,36 +1331,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 48px 32px; position:
   } else { vids.forEach(play); }
 })();
 
-const canvas = document.getElementById('canvas-bg');
-const ctx = canvas.getContext('2d');
-let W, H, lines = [];
-const SP = 38;
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-  lines = [];
-  for (let i = 0; i < 10; i++) lines.push(newLine());
-}
-function newLine() {
-  return { col: Math.floor(Math.random() * Math.ceil(W/SP)), row: Math.floor(Math.random() * Math.ceil(H/SP)), len: Math.floor(Math.random()*6)+3, dir: Math.random()>0.5?'h':'v', progress: Math.random(), speed: 0.003+Math.random()*0.004, color: Math.random()>0.5?'#ea580c':'#3b82f6' };
-}
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  const cols = Math.ceil(W/SP)+1, rows = Math.ceil(H/SP)+1;
-  ctx.fillStyle = '#2a2a2a';
-  for (let r=0;r<rows;r++) for (let c=0;c<cols;c++) { ctx.beginPath(); ctx.arc(c*SP,r*SP,1,0,Math.PI*2); ctx.fill(); }
-  for (let l of lines) {
-    l.progress += l.speed;
-    if (l.progress > 1) { Object.assign(l, newLine()); l.progress = 0; }
-    const sx=l.col*SP, sy=l.row*SP, ex=l.dir==='h'?sx+l.len*SP:sx, ey=l.dir==='v'?sy+l.len*SP:sy;
-    const gx=sx+(ex-sx)*l.progress, gy=sy+(ey-sy)*l.progress;
-    ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(gx,gy); ctx.strokeStyle=l.color; ctx.lineWidth=1.5; ctx.globalAlpha=0.5; ctx.stroke();
-    ctx.beginPath(); ctx.arc(gx,gy,3,0,Math.PI*2); ctx.fillStyle=l.color; ctx.globalAlpha=0.9; ctx.fill(); ctx.globalAlpha=1;
-  }
-  requestAnimationFrame(draw);
-}
-window.addEventListener('resize', resize);
-resize(); draw();
+
 
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('visible'),60); obs.unobserve(e.target); } });

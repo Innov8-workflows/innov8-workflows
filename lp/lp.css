@@ -319,7 +319,7 @@ body.cc-open .wa-float{bottom:calc(16px + var(--cc-h,120px))}
 .hero-price{background:linear-gradient(135deg,rgba(74,33,14,.94),rgba(34,21,15,.94))}
 }
 @keyframes drift-m{to{transform:translateX(calc(-50% - 7px))}}
-@media(prefers-reduced-motion:reduce){.wall-r{animation:none}}
+@media(prefers-reduced-motion:reduce){.wall-r{animation-duration:150s}}
 .final img.bg{object-position:center 22%}
 .final::after{background:linear-gradient(180deg,rgba(10,10,10,.12) 0,rgba(10,10,10,.1) 30%,rgba(10,10,10,.8) 66%,rgba(10,10,10,.97) 100%)}
 @media(min-width:760px){.final{padding:430px 0 80px}}

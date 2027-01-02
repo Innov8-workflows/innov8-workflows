@@ -9,6 +9,8 @@
   var err = document.getElementById('applyErr');
   var done = document.getElementById('applyDone');
   if (!form) return;
+  var check = window.i8BotCheck ? window.i8BotCheck(form.querySelector('button[type=submit]'), 'careers') : null;
+  if (check) ['focusin', 'pointerdown'].forEach(function (e) { form.addEventListener(e, check.start, { once: true }); });
 
   function val(name) { return String(form.elements[name].value || '').trim(); }
   function asUrl(v) { return v && !/^https?:\/\//i.test(v) ? 'https://' + v.replace(/^\/+/, '') : v; }
@@ -85,7 +87,11 @@
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
 
-    fetch(CRM, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) })
+    new Promise(function (go) { if (check) check.send(go); else go(''); })
+      .then(function (token) {
+        body.bot_token = token;
+        return fetch(CRM, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) });
+      })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok !== false, status: r.status }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.status === 429 ? 'busy' : 'failed');

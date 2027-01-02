@@ -107,6 +107,9 @@
   var CRM = root.getAttribute('data-crm') || '';
   var TYPES = { 'Roofing': 'Roofer', 'Driveways': 'Driveway', 'Electrical': 'Electrician', 'Construction': 'Builder', 'Landscaping': 'Landscaper', 'Joinery': 'Joiner', 'Plumbing and heating': 'Plumbing', 'Another trade': 'Other' };
 
+  var sendBox = document.querySelector('[data-quiz] .qsend');
+  var botCheck = CRM && sendBox && window.i8BotCheck ? window.i8BotCheck(sendBox, 'lp') : null;
+
   window.sendCrm = function (d) {
     if (!CRM || !window.fetch) return Promise.resolve('');
     try {
@@ -128,12 +131,18 @@
         meta_test: TEST
       };
       if (d.noWebsite) body.website = '';
-      return fetch(CRM, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) })
+      return new Promise(function (go) { if (botCheck) botCheck.send(go); else go(''); })
+        .then(function (token) {
+          body.bot_token = token;
+          return fetch(CRM, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) });
+        })
         .then(function (r) { return r.json(); })
         .then(function (j) { return (j && j.ref) || ''; })
         .catch(function () { return ''; });
     } catch (e) { return Promise.resolve(''); }
   };
+
+  window.startBotCheck = function () { if (botCheck) botCheck.start(); };
 
   var LEAD = root.getAttribute('data-lead') || '';
   window.sendLead = function (d) {
@@ -205,6 +214,7 @@
     if (count) count.textContent = 'Step ' + current + ' of ' + TOTAL;
     if (back) back.hidden = current === 1;
     if (current === TOTAL) render();
+    if (current > 1) window.startBotCheck();
   }
 
   function message() {
